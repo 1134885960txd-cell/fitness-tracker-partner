@@ -455,10 +455,49 @@ function completionColorClass(score) {
   return 'bg-emerald-300 text-emerald-900';
 }
 
+const SEED_DATE = '2026-07-09';
+const SEED_BODY_DETAIL = {
+  bmi: '20.2',
+  subcutaneousFatRate: '18.2',
+  visceralFatLevel: '6',
+  obesity: '-7.2',
+  muscleRate: '69.1',
+  muscleMass: '42.7',
+  skeletalMuscleRate: '40.3',
+  skeletalMuscleMass: '24.9',
+  proteinMass: '11.7',
+  proteinRate: '18.9',
+  bodyWaterMass: '31.0',
+  bodyWaterRate: '50.2',
+  fatMass: '15.7',
+  boneMass: '3.4',
+  boneRate: '5.5',
+  fatFreeWeight: '46.1',
+  subcutaneousFatMass: '11.2',
+  bmr: '1357',
+  fatBurningHeartRate: '114-152',
+  bodyAge: '29',
+  fattyLiverRisk: '低',
+  bodyType: '匀称型',
+  healthScore: '95'
+};
+
+function seedReportData() {
+  const record = loadRecord(SEED_DATE);
+  if (!record.weight && !record.bodyFat) {
+    record.weight = '61.80';
+    record.bodyFat = '25.4';
+    record.bodyDetail = { ...SEED_BODY_DETAIL };
+    saveRecord(record);
+  }
+}
+
 /* ---------- 事件绑定 ---------- */
 
 document.addEventListener('DOMContentLoaded', () => {
   initForm();
+  seedReportData();
+
   toggleDetailsBtn.addEventListener('click', () => {
     bodyDetails.classList.toggle('hidden');
     const hidden = bodyDetails.classList.contains('hidden');
